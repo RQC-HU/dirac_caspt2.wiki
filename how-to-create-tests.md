@@ -21,7 +21,7 @@
   1.3 他の単体テストのスクリプトを参照しながらpythonファイルを編集する  
   1.4 test_addディレクトリ下に任意のFortranファイルを作成する  
   1.5 Fortranファイルに単体テストのロジックを記述する(他の単体テストのFortranファイルを参考にしてください)  
-  1.6 test_addディレクトリ下に.gitignore及びCMakeLists.txtを作成する  
+  1.6 test_addディレクトリ下に.gitignore及びCMakeLists.txtを作成する(CMakeLists.txtはFortranファイルをビルドするのに、.gitignoreは余計なファイルをgit管理下に置かないようにするために必要です)  
   1.7 他の単体テストの.gitignore,CMakeLists.txtを参考にしてファイルを編集する(.gitignoreはテスト実行時にできるファイルがgitの管理下にならないように設定してください)  
   1.8 test/unit_test/CMakeLists.txt にadd_subdirectory(test_add)を追加する(test_addは作成したディレクトリ名に読み替えてください)  
   1.9 本プログラムの最上位ディレクトリに戻ってビルドした後テストを実行して、追加した単体テストが実行されるか確認する  
