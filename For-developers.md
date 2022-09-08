@@ -1,7 +1,5 @@
-# Welcome to the dirac_caspt2 wiki!
+# Welcome to the dirac_caspt2 wiki for developers!
 - このWikiは本プログラムの開発者向けに書かれたものです
-
-
 
 ## テストについて
 
