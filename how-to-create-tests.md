@@ -15,13 +15,16 @@
   )
   ```
 
+
+
 1. 単体テストをかく場合  
-  1.1 test/unit_testの下にテスト用ディレクトリを作成する(以下作成したディレクトリをtest_addとして説明します)  
-  1.2 test_addディレクトリ下に[test_*.pyまたは*_test.pyのルールで、他のテストファイルと被らない名前のpythonファイルを作成する](https://docs.pytest.org/en/7.1.x/getting-started.html#run-multiple-tests)  
+  [以下の手順を行った動画はこちらを見てください](https://user-images.githubusercontent.com/103017367/189078083-5e0e7d4b-613d-4f1e-8489-2af685f23b80.mp4)  
+  1.1 test/unit_testの下にテスト用ディレクトリを作成する(以下作成したディレクトリをuppercaseとして説明します)  
+  1.2 uppercaseディレクトリ下に[test_*.pyまたは*_test.pyのルールで、他のテストファイルと被らない名前のpythonファイルを作成する](https://docs.pytest.org/en/7.1.x/getting-started.html#run-multiple-tests)  
   1.3 他の単体テストのスクリプトを参照しながらpythonファイルを編集する  
-  1.4 test_addディレクトリ下に任意のFortranファイルを作成する  
+  1.4 uppercaseディレクトリ下に任意のFortranファイルを作成する  
   1.5 Fortranファイルに単体テストのロジックを記述する(他の単体テストのFortranファイルを参考にしてください)  
-  1.6 test_addディレクトリ下に.gitignore及びCMakeLists.txtを作成する(CMakeLists.txtはFortranファイルをビルドするのに、.gitignoreは余計なファイルをgit管理下に置かないようにするために必要です)  
+  1.6 uppercaseディレクトリ下に.gitignore及びCMakeLists.txtを作成する(CMakeLists.txtはFortranファイルをビルドするのに、.gitignoreは余計なファイルをgit管理下に置かないようにするために必要です)  
   1.7 他の単体テストの.gitignore,CMakeLists.txtを参考にしてファイルを編集する(.gitignoreはテスト実行時にできるファイルがgitの管理下にならないように設定してください)  
   1.8 test/unit_test/CMakeLists.txt にadd_subdirectory(test_add)を追加する(test_addは作成したディレクトリ名に読み替えてください)  
   1.9 本プログラムの最上位ディレクトリに戻ってビルドした後テストを実行して、追加した単体テストが実行されるか確認する  
