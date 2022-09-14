@@ -22,6 +22,7 @@ export PS1='\[\033[01;32m\]\u@\h\[\033[01;34m\] \w\[\033[01;33m\]$(__git_ps1)\[\
 ## 用意したDIRACの使い方
 
 - \$HOME/.bashrcにmodule use --append "/home/noda/modulefiles"を記述します
+- souce \$HOME/.bashrc で.bashrcを読み込みなおします
 - module load DIRAC/19.0 などと入力するとpam-diracコマンドが使えるようになります
   - loadできるソフト一覧はmodule availで確認できます
   - DIRACのmoduleはDIRACを使うときだけ一時的にmodule loadすることをお勧めします
