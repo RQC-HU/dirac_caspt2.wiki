@@ -30,7 +30,7 @@ export PS1='\[\033[01;32m\]\u@\h\[\033[01;34m\] \w\[\033[01;33m\]$(__git_ps1)\[\
   ```sh
   #!/bin/sh
 
-  module load dirac/21.1 # Load DIRAC 21.1
+  module load DIRAC/21.1 # Load DIRAC 21.1
 
   MOLECULE=H2O
   INPFILE=${MOLECULE}.inp
