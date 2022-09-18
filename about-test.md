@@ -3,7 +3,7 @@
 - 新機能作成時は[単体テスト](https://ja.wikipedia.org/wiki/%E5%8D%98%E4%BD%93%E3%83%86%E3%82%B9%E3%83%88)を書いて小さい機能単位で細かくテストするような開発スタイルをお勧めします。単体テストのやり方については[このプロジェクトの単体テストのディレクトリ](https://github.com/kohei-noda-qcrg/dirac_caspt2/tree/main/test/unit_test)や[単体テストのチュートリアル的記事](https://qiita.com/5t111111/items/babb143562bae449150a)を参照したり、[単体テストについて検索](https://www.google.com/search?q=%E5%8D%98%E4%BD%93%E3%83%86%E3%82%B9%E3%83%88)して学ぶことをお勧めします
 
 - このプロジェクトでは、以下の手順でCASPT2エネルギーに一定以上の誤差があるかどうかのテストおよび単体テストの実行ができます。誤差は±10<sup>-7</sup> a.u.まで許しています
-  - 実行するにはpytestをpython -m pip install pytestにより導入する必要があります
+  - 実行するにはpytestをpython -m pip install pytestにより導入する必要があります(python version≧3.6)
   - pytestを導入したら
 
   ```sh
@@ -16,15 +16,16 @@
 - テストは軽い順に@pytest.mark.dev、マーカーなし、@pytest.mark.slowというマーカーで指定されています
 - pytestに引数をつけると、走らせるテストの制御ができます。引数は以下の通りです
 
-> (引数について)
-> 実装中は--devでテストを使って効率的にテストと開発のループを行い
-> pull request前などのときに、引数なしのテストや--allのテストをローカルでする
-> 等といった開発のやり方をお勧めしますが、実装のやり方は個々人に任せます
-> ( GitHub上では[Github Actions](https://github.co.jp/features/actions)を用いて
-> mainブランチ以外へのpush時に引数なし、
-> pull request時に--onlyslow、
-> mainブランチへのpush時に(pull requestのマージ含)--all
-> を使ってテストを行うようにしています )
+> ※引数について  
+> 実装中は--devでテストを使って効率的にテストと開発のループを行い  
+> pull request前などのときに、引数なしのテストや--allのテストをローカルでする  
+> 等といった開発のやり方をお勧めしますが、実装のやり方は個々人に任せます  
+>
+> GitHub上では[Github Actions](https://github.co.jp/features/actions)を用いて  
+> - mainブランチ以外へのpush時に引数なし、  
+> - pull request時に--onlyslow、  
+> - mainブランチへのpush時に--all  
+> を使ってテストを行うようにしています
 
 ```sh
 # @pytest.mark.devがついているテストのみ実行
@@ -33,8 +34,8 @@ pytest --dev
 pytest
 # すべてのテストを実行
 pytest --all
-# @pytest.mark.slowがついているテストのみ実行
-pytest --onlyslow
+# @pytest.mark.slowonlyがついているテストのみ実行
+pytest --slowonly
 ```
 
 - mpiifortやmpif90,mpifortなどの並列コンパイラでかつビルド時に-DMPI=onオプションを有効にした場合、MPI並列用テストを行うことを推奨します。コマンドは以下の通りです
