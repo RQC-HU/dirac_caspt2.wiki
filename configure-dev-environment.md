@@ -9,7 +9,6 @@
 module use --append "/home/noda/modulefiles" # Add Noda's modules
 module purge            # deactivate all modules
 module load cmake       # Load default cmake
-module load git         # Load git
 source "/home/noda/.config/git/.git-completion.bash" # Activate completions of the git command
 ##############################
 # Git prompt
