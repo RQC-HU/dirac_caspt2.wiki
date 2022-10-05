@@ -41,3 +41,23 @@ FFLAGS="-check -traceback -debug extended -debug-parameters -warn"
 ```
 FFLAGS="-Wall -Wextra -Wimplicit-interface -fPIC -fmax-errors=1 -g -fcheck=all -fbacktrace"
 ```
+
+
+## その他のビルドオプション
+
+デバッグ時のビルドオプション以外のビルドオプションはターミナルで以下のコマンドで確認するか
+
+```sh
+# Intel(R) Fortran
+man ifort
+# GNU Fortran
+man gfortran
+```
+
+Intel(R) Fortranなら
+https://jp.xlsoft.com/documents/intel/compiler/19/for_19_win_lin/index.htm
+
+GNU Fortranなら
+https://gcc.gnu.org/onlinedocs/gfortran/Invoking-GNU-Fortran.html#Invoking-GNU-Fortran
+
+を見ればコンパイラに関する情報が得られる
