@@ -22,3 +22,22 @@
   ```sh
   cmake --build build --clean-first
   ```
+
+## デバッグ時のオプション
+
+FFLAGS="デバッグオプション"をつけるとデフォルトのオプションに追加のオプションをつけてビルドできます
+```
+FC=mpiifort FFLAGS="デバッグオプション" cmake -DMPI=on -DOPENMP=on -B build && cmake --build build && pytest --parallel=4
+```
+以下のオプションを使うと良いと思います  
+- Intel(R) Fortran
+
+```
+FFLAGS="-check -traceback -debug extended -debug-parameters -warn"
+```
+
+- GNU Fortran
+
+```
+FFLAGS="-Wall -Wextra -Wimplicit-interface -fPIC -fmax-errors=1 -g -fcheck=all -fbacktrace"
+```
