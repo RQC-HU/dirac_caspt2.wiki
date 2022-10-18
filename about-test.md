@@ -27,7 +27,7 @@
 >
 > GitHub上では[Github Actions](https://github.co.jp/features/actions)を用いて  
 > - mainブランチ以外へのpush時に引数なし、  
-> - pull request時に--onlyslow、  
+> - pull request時に--slowonly、  
 > - mainブランチへのpush時に--all  
 > を使ってテストを行うようにしています
 
