@@ -17,7 +17,7 @@
 を実行すれば自動的にテストが開始されます(上記の例では開発用テストマーカー--devをつけています)
 
 - 実行したくないテストがある場合は[--ignore=path/to/ignoreで指定してください、/path/to/ignore以下のテストが無視されます](https://docs.pytest.org/en/7.1.x/example/pythoncollection.html#:~:text=The%20--ignore-glob%20option%20allows%20to%20ignore%20test%20file,deselected%20during%20collection%20by%20passing%20the%20--deselect%3Ditem%20option.)
-- テストは軽い順に@pytest.mark.dev、マーカーなし、@pytest.mark.slowというマーカーで指定されています
+- テストは軽い順に@pytest.mark.dev、マーカーなし、@pytest.mark.slowonlyというマーカーで指定されています
 - pytestに引数をつけると、走らせるテストの制御ができます。引数は以下の通りです
 
 > ※引数について  
