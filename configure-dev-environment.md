@@ -22,7 +22,7 @@ export PS1='\[\033[01;32m\]\u@\h\[\033[01;34m\] \w\[\033[01;33m\]$(__git_ps1)\[\
 
 #### はじめの一回だけ行う手順
 - \$HOME/.bashrcにmodule use --append "/home/noda/modulefiles"を記述します
-- souce \$HOME/.bashrc で.bashrcを読み込みなおします
+- source \$HOME/.bashrc で.bashrcを読み込みなおします
 
 #### 毎回行う手順
 - module load DIRAC/19.0 などと入力するとpamコマンドが使えるようになります
