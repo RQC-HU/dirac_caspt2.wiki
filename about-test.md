@@ -1,20 +1,34 @@
 # テストについて
 
-- 新機能作成時は[単体テスト](https://ja.wikipedia.org/wiki/%E5%8D%98%E4%BD%93%E3%83%86%E3%82%B9%E3%83%88)を書いて小さい機能単位で細かくテストするような開発スタイルをお勧めします。単体テストのやり方については[このプロジェクトの単体テストのディレクトリ](https://github.com/kohei-noda-qcrg/dirac_caspt2/tree/main/test/unit_test)や[単体テストのチュートリアル的記事](https://qiita.com/5t111111/items/babb143562bae449150a)を参照したり、[単体テストについて検索](https://www.google.com/search?q=%E5%8D%98%E4%BD%93%E3%83%86%E3%82%B9%E3%83%88)して学ぶことをお勧めします
+## テスト作成のすゝめ
+新機能作成時は[単体テスト](https://ja.wikipedia.org/wiki/%E5%8D%98%E4%BD%93%E3%83%86%E3%82%B9%E3%83%88)を書いて小さい機能単位で細かくテストするような開発スタイルをお勧めします。  
+単体テストのやり方については[このプロジェクトの単体テストのディレクトリ](https://github.com/kohei-noda-qcrg/dirac_caspt2/tree/main/test/unit_test)や[単体テストのチュートリアル的記事](https://qiita.com/5t111111/items/babb143562bae449150a)を参照したり、  
+[単体テストについて検索](https://www.google.com/search?q=%E5%8D%98%E4%BD%93%E3%83%86%E3%82%B9%E3%83%88)して学ぶことをお勧めします
 
-- このプロジェクトでは、以下の手順でCASPT2エネルギーに一定以上の誤差があるかどうかのテストおよび単体テストの実行ができます。誤差は±10<sup>-7</sup> a.u.まで許しています
+## このプロジェクトで実行されているテスト
+- このプロジェクトでは、CASPT2エネルギーに一定以上の誤差があるかどうかのテストをしています。誤差は±10<sup>-7</sup> a.u.まで許しています
+- 新しい機能については、機能レベルの単体テストも作成しています
+
+## テストの実行方法
+
+### 初回時のみ
   - 実行するにはpytestをインストールする必要があります
   - pytestのインストールコマンドは以下の通りです(ただしpython 3.6以上が必要です)
   ```sh
   python -m pip install pytest
   ```
+
+### テストの実行
   - pytestを導入したら
 
   ```sh
   pytest --dev
   ```
+を実行すれば自動的にテストが開始されます
 
-を実行すれば自動的にテストが開始されます(上記の例では開発用テストマーカー--devをつけています)
+### マーカー
+本プロジェクトではテストの実行時間に応じてマーカーをつけて無駄に長いテストを実行しないようにしています  
+
 
 - 実行したくないテストがある場合は[--ignore=path/to/ignoreで指定してください、/path/to/ignore以下のテストが無視されます](https://docs.pytest.org/en/7.1.x/example/pythoncollection.html#:~:text=The%20--ignore-glob%20option%20allows%20to%20ignore%20test%20file,deselected%20during%20collection%20by%20passing%20the%20--deselect%3Ditem%20option.)
 - テストは軽い順に@pytest.mark.dev、マーカーなし、@pytest.mark.slowonlyというマーカーで指定されています
