@@ -1,1 +1,1 @@
-# Users wiki
+# Welcome to the dirac_caspt2 wiki for users!
