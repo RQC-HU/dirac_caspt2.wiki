@@ -20,7 +20,7 @@
 1. 単体テストをかく場合  
   [以下の手順を行った動画はこちら!](https://user-images.githubusercontent.com/103017367/189078083-5e0e7d4b-613d-4f1e-8489-2af685f23b80.mp4)  
   1.1 test/unit_testの下にテスト用ディレクトリを作成する(以下作成したディレクトリをuppercaseとして説明します)  
-  1.2 uppercaseディレクトリ下に[test_*.pyまたは*_test.pyのルールで、他のテストファイルと被らない名前のpythonファイルを作成する](https://docs.pytest.org/en/7.1.x/getting-started.html#run-multiple-tests)  
+  1.2 uppercaseディレクトリ下に[test_\*.pyまたは\*_test.pyのルールで、他のテストファイルと被らない名前のpythonファイルを作成する](https://docs.pytest.org/en/7.1.x/getting-started.html#run-multiple-tests)  
   1.3 他の単体テストのスクリプトを参照しながらpythonファイルを編集する  
   1.4 uppercaseディレクトリ下に任意のFortranファイルを作成する  
   1.5 Fortranファイルに単体テストのロジックを記述する(他の単体テストのFortranファイルを参考にしてください)  
@@ -35,7 +35,7 @@
   2.2 開発用の短い(最大実行時間3秒程度)テストの場合はtest/dev、それ以外はtestディレクトリの下にテスト用ディレクトリを作成する(以下作成したディレクトリをc32_coとして説明します)  
   2.3 c32_coディレクトリ下にdirac_dataディレクトリを作成する  
   2.4 c32_co/dirac_dataディレクトリにDIRACのインプット、アウトプット、実行スクリプトを配置する(後から利用者がどういうDIRACのインプットを使ったか参照するために配置します)  
-  2.5 c32_coディレクトリ下に[test_*.pyまたは*_test.pyのルールで、他のテストファイルと被らない名前のpythonファイルを作成する](https://docs.pytest.org/en/7.1.x/getting-started.html#run-multiple-tests)  
+  2.5 c32_coディレクトリ下に[test_\*.pyまたは\*_test.pyのルールで、他のテストファイルと被らない名前のpythonファイルを作成する](https://docs.pytest.org/en/7.1.x/getting-started.html#run-multiple-tests)  
   2.6 他のテストのスクリプトを参照しながらpythonファイルを編集する  
   2.7 c32_coディレクトリ下に.gitignoreを作成する  
   2.8 .gitignoreを以下のように編集する(他にgitの管理下に加えたいファイルがあれば`!加えたいファイル`の形式で.gitignoreに追加してください)  
