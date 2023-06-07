@@ -22,7 +22,7 @@
 - ビルド後はテストを必ず行ってください([テストについての詳細はこちら](https://github.com/kohei-noda-qcrg/dirac_caspt2/wiki/about-test))
 
   ```sh
-  pytest --dev
+  pytest --all
   ```
 
 ## デバッグ用オプション
