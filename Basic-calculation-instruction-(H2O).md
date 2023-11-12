@@ -1,5 +1,5 @@
 - このプログラムは[DIRAC](https://diracprogram.org)の計算で得た積分ファイルを用いて、(IVO)-CASCI/CASPT2又は(IVO)-RASCI/RASPT2計算を行うものです
-  - ベーシックな例として水分子のCASCI-CASPT2計算の方法を示します
+- ベーシックな例として水分子のCASCI-CASPT2計算の方法を示します
 
 ## DIRAC-CASPT2に適したDIRAC計算を行うために
 
