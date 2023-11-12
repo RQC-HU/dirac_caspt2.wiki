@@ -5,7 +5,8 @@
 
 DIRAC-CASPT2プログラムはその理論の性質上、どの軌道をactive空間に含めるかが非常に重要です  
 また特に重元素や大きな基底関数を使用した計算や分子の対称性が崩れた計算ではメモリを大量に占有するため、適切なMO範囲の積分ファイルを得ることが必要です  
-(DIRAC-CASPT2で最もメモリを占有する処理は積分変換で、積分ファイルが複素数で書かれている場合 16(inactive+active)<sup>4</sup>+64\*secondary<sup>2</sup>\*(inactive+active)<sup>2</sup> byte 程度のメモリが必要です)  
+> DIRAC-CASPT2で最もメモリを占有する処理は積分変換で、積分ファイルが複素数で書かれている場合 16(inactive+active)<sup>4</sup>+64\*secondary<sup>2</sup>\*(inactive+active)<sup>2</sup> byte 程度のメモリが必要です  
+
 従ってDIRAC-CASPT2計算を本格的に行う場合は、計算資源と対象の系に合わせてインプットを作成することが推奨されます。  
 
 ## 最もシンプルな例
