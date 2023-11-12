@@ -90,7 +90,7 @@ DIRAC-CASPT2プログラムはその理論の性質上、どの軌道をactive�
     dcaspt2 -i active.inp
     ```
 
-    dirac_caspt2.outという名前のアウトプットファイルが得られて以下のようなCASPT2エネルギーが絵得られます
+    dirac_caspt2.outという名前のアウトプットファイルが得られて以下のようなCASPT2エネルギーが得られます
 
     ```
     Total energy is            -76.231407520719259 a.u.
