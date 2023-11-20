@@ -51,7 +51,7 @@
     ```
 
     DIRACを実行します  
-    このとき--getオプションを用いてDIRAC-CASPT2に必要なファイルを取得します  
+    このとき--getオプションを用いてIVOに必要なファイルを取得します  
 
     ```bash
     pam --inp H2O.inp --mol H2O.xyz --get "MDCIN* MRCONEE DFPCMO"
