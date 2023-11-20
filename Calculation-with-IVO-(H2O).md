@@ -32,7 +32,9 @@
     .SCF
     **ANALYZE
     .PRIVEC
-    
+    *PRIVEC
+    .VECPRI
+    all
     **MOLTRA
     .ACTIVE
     energy -21 10 1.0
