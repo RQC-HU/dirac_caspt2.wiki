@@ -17,7 +17,7 @@
         - gerade, ungeradeで分かれている場合は、noccg, noccuというオプションでそれぞれ指定が必要で、noccは使用できません
 
 
-## IVO計算の具体例
+## IVO計算の具体例 (H<sub>2</sub>O)
 
 1. DIRACで計算を行う
 
