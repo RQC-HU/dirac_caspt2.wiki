@@ -160,5 +160,5 @@
     - IVO計算後の新しいDFPCMOファイルはDFPCMONEWという名前で出力されるため、--getオプションを用いて取得します
 
         ```bash
-        dcaspt2 --inp active.ivo.inp --get "DFPCMONEW"
+        dcaspt2 --ivo --inp active.ivo.inp --get "DFPCMONEW"
         ```
