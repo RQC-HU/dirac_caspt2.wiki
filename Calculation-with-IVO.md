@@ -103,8 +103,7 @@
 
     - nocc
 
-        EigenvaluesのClosed shellのうち、MOLTRAセクションに含まれている分子軌道の数を設定します 
-        今回はすべての軌道が含まれているのでアウトプットのClosed shellと同じ数になり  
+        EigenvaluesのすべてのClosed shellの数を設定します   
         nocc=5となります
 
     - nvcut
