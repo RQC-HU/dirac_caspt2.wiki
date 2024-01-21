@@ -23,7 +23,7 @@ https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547
 - dcaspt2_input_genetorを使わない場合と比較しやすくするために、https://github.com/RQC-HU/dirac_caspt2/wiki/Basic-calculation-instruction-(H2O)と同じ計算を> dcaspt2_input_generatorを使って行う場合のワークフローを紹介します
 
 1. 一般に、事前情報なしにどのMO範囲を(IVO)/CASCI/CASPT2計算に含めるかを決めることは難しいので、dcaspt2_input_generatorを動作させるために最低限必要なDIRACの計算を行います
-    - 以下のようなインプットH2O.inpを用いて
+    - H2O.inp
 
       ```inp
       **DIRAC
@@ -85,9 +85,12 @@ https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547
   > - 3列目がMOエネルギー
   > - 4列目以降がMOを構成するAOの識別子とその寄与のパーセント表示
 
-  - [dcaspt2_input_generatorのWiki](https://github.com/RQC-HU/dcaspt2_input_generator/wiki/How-to-use)を参考にして、計算したいCASCI/CASPT2 or RASCI/RASPT2のテーブル表示を作成し、このときのRecoomended MOLTRA setting:の値を本番のDIRAC/(IVO)/CASCI/CASPT2計算に使用します
+  - [dcaspt2_input_generatorのWiki](https://github.com/RQC-HU/dcaspt2_input_generator/wiki/How-to-use)を参考にして、計算したいCASCI/CASPT2 or RASCI/RASPT2のテーブル表示を作成します
+    - このときのRecoomended MOLTRA settingの値を本番のDIRAC/(IVO)/CASCI/CASPT2計算に使用します
+      - 今回の設定だと E1 1..35 と書かれているのでMOLTRAの設定に1..35を設定すればよいです
+      - E1gとE1uの2行にわたってRecommended MOLTRA settingがある場合は、MOLTRA .ACTIVEの設定の1行目にE1g、2行目にE1uの設定を行ってください
     - CAS(4,10)で、デフォルト設定から-20.575 a.u.の軌道を追加した場合、以下のような表示になっているはずです
-    - E1 1..35 と書かれているのでMOLTRAの設定に1..35を設定すればよいです
+    
 
     ![image](https://github.com/RQC-HU/dirac_caspt2/assets/103017367/99b09997-38bb-443b-a32a-f12f0918e7b9)
 
@@ -134,8 +137,8 @@ https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547
 
 > [!Note]
 > IVO計算がしたい場合は
-> [DIRACの.PCMOUTオプション](https://www.diracprogram.org/doc/master/manual/general.html#pcmout)を有効にしたうえで
-> pam --inp H2O.inp --mol H2O.xyz --get "MDCIN* MRCONEE DFPCMO" を実行してDFPCMOを得たうえでIVO計算を行ってください
+> [DIRACの.PCMOUTオプション](https://www.diracprogram.org/doc/master/manual/general.html#pcmout)を有効にしたうえで  
+> pam --inp H2O.inp --mol H2O.xyz --get "MDCIN* MRCONEE DFPCMO" を実行してDFPCMOを得たうえでIVO計算を行ってください  
 > IVO計算の詳細は[WikiのIVOに関するページ](https://github.com/RQC-HU/dirac_caspt2/wiki/Calculation-with-IVO)を参照して下さい
 
 4. CASCI/CASPT2計算を行います
