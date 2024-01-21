@@ -47,9 +47,9 @@ https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547
        dyall.cv2z
       *END OF
       ```
-    - xyz file
+    - H2O.xyz
 
-      ```H2O.xyz
+      ```xyz
       3
 
       O       0.0000000000        0.0000000000        0.1173000000
@@ -120,9 +120,9 @@ https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547
       dyall.cv2z
       *END OF
       ```
-    - xyz file
+    - H2O.xyz
 
-      ```H2O.xyz
+      ```xyz
       3
 
       O       0.0000000000        0.0000000000        0.1173000000
