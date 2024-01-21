@@ -19,7 +19,7 @@
   ```sh
   cmake --build build
   ```
-- ビルド後はテストを必ず行ってください([テストについての詳細はこちら](https://github.com/kohei-noda-qcrg/dirac_caspt2/wiki/about-test))
+- ビルド後はテストを必ず行ってください([テストについての詳細はこちら](https://github.com/RQC-HU/dirac_caspt2/wiki/about-test))
 
   ```sh
   pytest --all
@@ -35,7 +35,7 @@
 ```sh
 ./setup --build --build-type=debug -j 4
 ```
-- --build-type=debugで付与されるオプションについては[本プログラムの最上位ディレクトリのCMakeLists.txt](https://github.com/kohei-noda-qcrg/dirac_caspt2/blob/main/CMakeLists.txt)のCMAKE_Fortran_FLAGS_DEBUGの値を参照してください
+- --build-type=debugで付与されるオプションについては[本プログラムの最上位ディレクトリのCMakeLists.txt](https://github.com/RQC-HU/dirac_caspt2/blob/main/CMakeLists.txt)のCMAKE_Fortran_FLAGS_DEBUGの値を参照してください
 - 追加のオプションをつけたい場合はsetupスクリプトの--flagsオプションを使用してください
 
 ```sh
