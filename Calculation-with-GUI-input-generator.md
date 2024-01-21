@@ -20,7 +20,7 @@ https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547
 
 ## dcaspt2_input_generatorを活用した(IVO)/CASCI/CASPT2計算のワークフロー
 
-- dcaspt2_input_genetorを使わない場合と比較しやすくするために、https://github.com/RQC-HU/dirac_caspt2/wiki/Basic-calculation-instruction-(H2O)と同じ計算を> dcaspt2_input_generatorを使って行う場合のワークフローを紹介します
+- dcaspt2_input_genetorを使わない場合と比較しやすくするために、https://github.com/RQC-HU/dirac_caspt2/wiki/Basic-calculation-instruction-(H2O) と同じ計算を dcaspt2_input_generatorを使って行う場合のワークフローを紹介します
 
 1. 一般に、事前情報なしにどのMO範囲を(IVO)/CASCI/CASPT2計算に含めるかを決めることは難しいので、dcaspt2_input_generatorを動作させるために最低限必要なDIRACの計算を行います
     - H2O.inp
