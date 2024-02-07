@@ -3,15 +3,25 @@
 ## 概要
 
 dirac_caspt2では3種類の開発方法を用意しています
-1. VSCodeのdevcontainerを用いる方法
-2. docker composeを用いる方法
-3. 開発環境を手動で用意する方法
+1. GitHubのCodespacesを用いる方法
+ - GitHubアカウント以外は必要なものはありません
+ - 以下の手順を踏めば使用できます
+    - リポジトリをフォークする
+    - トピックブランチを作る
+    - トピックブランチに移動する
+    - Code → Codespacesから新しいCodespacesを作成する
+    - 数分待つ
 
-1 は Docker, docker compose, VSCodeが必要です。詳しくは[VSCode公式チュートリアル](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started)を参照してください  
-2 は [Docker](https://www.docker.com/), docker-compose が必要です。[docker composeの公式インストールマニュアル](https://docs.docker.com/compose/install/)を参照してください  
+https://github.com/RQC-HU/dirac_caspt2/assets/103017367/36874fea-e47e-4afd-a7f9-6458782c8a39
+
+2. VSCodeのdevcontainerを用いる方法
+  - Docker, docker compose, VSCodeが必要です。詳しくは[VSCode公式チュートリアル](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started)を参照してください
+
+
+3. docker composeを用いる方法
+  - [Docker](https://www.docker.com/), docker-compose が必要です。[docker composeの公式インストールマニュアル](https://docs.docker.com/compose/install/)を参照してください
 
 https://github.com/RQC-HU/dirac_caspt2/assets/103017367/9e4bf3fc-8047-4aa3-b523-723ef99d112e
 
-3 は [README.mdのrequirements](https://github.com/RQC-HU/dirac_caspt2#requirements)すべてのセットアップが必要です
-
-
+4. 開発環境を手動で用意する方法
+  - [README.mdのrequirements](https://github.com/RQC-HU/dirac_caspt2#requirements)すべてのセットアップが必要です
