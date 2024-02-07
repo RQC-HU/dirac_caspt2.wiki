@@ -1,7 +1,9 @@
 # Welcome to the dirac_caspt2 wiki!
 
-- このWikiは本プログラムの利用者、及び開発者に向けて書かれたものです
+- This wiki provides information for users and developers!
 
-- [利用者向け情報はこちら!](https://github.com/kohei-noda-qcrg/dirac_caspt2/wiki/Users-wiki)
+  - [Users wiki](https://github.com/RQC-HU/dirac_caspt2/wiki/Users-wiki)
 
-- [開発者向け情報はこちら!](https://github.com/kohei-noda-qcrg/dirac_caspt2/wiki/developers-wiki)
+  - [Developers wiki](https://github.com/RQC-HU/dirac_caspt2/wiki/developers-wiki)
+
+- [日本語Wiki(Japanese)](https://github.com/RQC-HU/dirac_caspt2/wiki/日本語版HOME)
