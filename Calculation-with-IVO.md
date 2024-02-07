@@ -1,26 +1,21 @@
-# IVO計算の使いどころ
+# When you should use IVO program?
 
-- DIRACがHartree-Fock計算(以下HF計算)でMOを算出するとき、仮想軌道は必ずしも物理的に意味のあるような軌道で構成されるわけではありません
-  - したがって高精度なCASPT2計算を必要とする場合や、仮想軌道の記述が重要な計算を行う場合にはIVOプログラムを使用することを推奨します
+- Virtual orbitals often consist of physically meaningless orbitals when you calculate MO by using the DIRAC Hartree-Fock (HF) calculation.
+  - Therefore, we recommend that you use the IVO program if you want to do a high accuracy calculation or a calculation in which virtual orbitals are important.
 
-## IVO計算における注意点
-- IVO計算に関して、CASPT2計算と比較したとき、以下のような追加の注意点があります
-  - DFPCMOファイルが必要
-    - このファイルはDIRACの計算で得ることができます
-    - HF計算後のエネルギー固有値を持つすべての分子軌道を構成する原子軌道の係数などが記載されています
-  - IVO計算のインプットについてCASPT2計算のインプットと比べて追加のオプションが必要
-    - DFPCMOファイルにはすべての軌道の情報が書かれているため、積分ファイルとの整合性をとるために以下のような追加のオプションが必要です
-      - nvcut
-        - このオプションはDFPCMOに書かれているエネルギー固有値のうち、積分ファイル内の最も高いエネルギー固有値より高いものの分子軌道数を表します
-        - gerade, ungeradeで分かれている場合は、nvcutg, nvcutuというオプションでそれぞれ指定が必要で、nvcutは使用できません
-      - nocc
-        - このオプションは占有軌道の分子軌道数を表します
-        - gerade, ungeradeで分かれている場合は、noccg, noccuというオプションでそれぞれ指定が必要で、noccは使用できません
+## Attentions when you want to use the IVO program.
+
+- A DFPCMO file is required.
+  - It can be obtained by DIRAC calculation with [the .PCMOUT option](https://diracprogram.org/doc/release-23/manual/general.html#pcmout)
+  - HF計算後のエネルギー固有値を持つすべての分子軌道を構成する原子軌道の係数などが記載されています
+- An IVO input requires following additional options compared to a CASPT2 input.
+  - nvcut
+  - nocc
 
 
 ## IVO計算の具体例 (H<sub>2</sub>O)
 
-1. DIRACで計算を行う
+1. Do a DIRAC calculation
 
     例えばdyall.cv2z基底、積分に-21から10 a.u.までの分子軌道を含める場合、以下のようなインプットファイルH2O.inpを書きます
     (**GENERALと.PCMOUTという記述がDFPCMOというIVO計算に必要なファイルを得るために必要です)
