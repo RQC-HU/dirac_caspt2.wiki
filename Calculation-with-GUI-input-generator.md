@@ -1,28 +1,33 @@
-- [dcaspt2_input_generator](https://github.com/RQC-HU/dcaspt2_input_generator)を使用すると、dirac_caspt2プログラムのインプットを比較的簡単に作成することができます
+# Calculation with GUI input generator
 
-## dcaspt2_input_generatorのインストール方法
+- It may be difficult to create an input file for this program without familiarity.
+- You can easily create input files for the dirac_caspt2 program by using the [dcaspt2_input_generator](https://github.com/RQC-HU/dcaspt2_input_generator).
+
+## How to install dcaspt2_input_generator
 
 ```bash
 pip install -U dcaspt2_input_generator
 ```
 
-## dcaspt2_input_generatorの使用方法
+## How to use dcaspt2_input_generator
 
-1. DIRACのアウトプットか、[sum_dirac_dfcoef](https://github.com/RQC-HU/sum_dirac_dfcoef)コマンドのアウトプットファイルをドラッグ＆ドロップして、インプット作成に必要な情報を読み取ります
-2. テーブル表示で各MOの情報が現れるので、行いたい計算に合わせてinactive,active,secondary等を選択します
-3. File → Save inputからCASCI/CASPT2 or RASCI/RASPT2用のインプットを保存します。IVO用のインプットは\$HOME/.dcaspt2_input_generator/active.ivo.inp に自動保存されています
+1. Launch dcaspt2_input_generator.
+2. Drag and drop the output of DIRAC or [sum_dirac_dfcoef](https://github.com/RQC-HU/sum_dirac_dfcoef) command to read the information required to create the input.
+3. A table will appear with information about each kramers pair, and you need to select inactive, active, secondary, etc. according to the calculation you want to execute.
+4. Save the input for CASCI/CASPT2 or RASCI/RASPT2 by selecting File → Save input or Pressing Ctrl + S. The IVO input is automatically saved in \$HOME/.dcaspt2_input_generator/active.ivo.inp, so you can copy it from there.
 
-### インプット作成の作業の一例  
+### An example of creating an input
 
 https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547-4892-95ec-fb0d41e664d5
 
-より詳しい説明は[dcaspt2_input_generatorのWiki](https://github.com/RQC-HU/dcaspt2_input_generator/wiki/How-to-use)を参照してください
+For more information, see [dcaspt2_input_generator Wiki](https://github.com/RQC-HU/dcaspt2_input_generator/wiki/How-to-use).
 
-## dcaspt2_input_generatorを活用した(IVO)/CASCI/CASPT2計算のワークフロー
+## Workflow of (IVO)/CASCI/CASPT2 calculation using dcaspt2_input_generator
 
-- dcaspt2_input_genetorを使わない場合と比較しやすくするために、https://github.com/RQC-HU/dirac_caspt2/wiki/Basic-calculation-instruction と同じ計算を dcaspt2_input_generatorを使って行う場合のワークフローを紹介します
+> [!Information]
+> To make it easier to compare with the case where dcaspt2_input_genetor is not used, we will introduce the workflow of using dcaspt2_input_generator to perform the same calculation as described in https://github.com/RQC-HU/dirac_caspt2/wiki/Basic-calculation-instruction.
 
-1. 一般に、事前情報なしにどのMO範囲を(IVO)/CASCI/CASPT2計算に含めるかを決めることは難しいので、dcaspt2_input_generatorを動作させるために最低限必要なDIRACの計算を行います
+1. Generally, it is difficult to decide which MO range to include in the (IVO)/CASCI/CASPT2 calculation without prior information, so we need to perform the minimum required DIRAC calculation to run dcaspt2_input_generator.
     - H2O.inp
 
       ```inp
@@ -57,49 +62,47 @@ https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547
       H       0.0000000000       -0.7572000000       -0.4692000000
       ```
 
-    - DIRACを実行します
+    - Execute DIRAC
       ```bash
       pam --inp H2O.inp --mol H2O.xyz
       ```
 
-    H2O_H2O.outが得られます
+    H2O_H2O.out will be obtained.
 
 >  [!Note]
->  .VECPRIオプションの値は、明らかにCASPT2計算に不必要なMOの番号が分かっている場合を除いてallに設定しておくことをお勧めします  
->  allに設定しておくと、テーブル表示の読み込み時間は長くなりますが、各MOごとのAOの詳細な寄与が分かるため、CASPT2計算に含めるMOを決めやすくなります
+>  We recommend setting the value of the .VECPRI option to all, except when the kramers pair numbers that are clearly unnecessary for the CASPT2 calculation are known.
+>  If you set it to all, loading the table display will take longer, but you will be able to easily determine which MOs to include in the CASPT2 calculation because you can see the detailed contributions of each kramers pair to the AO.
 
-2. dcaspt2_input_generatorを使ってH2O_H2O.outからMOの情報を得る
+1. Use dcaspt2_input_generator to obtain kramers pairs information from H2O_H2O.out
+    - Launch dcaspt2_input_generator
+    - Select File → Open or Ctrl + O with DIRAC output and select H2O_H2O.out, or drag and drop H2O_H2O.out, and wait for the MO table display to appear
+      - If the display appears as shown in the screenshot below, the information has been successfully read
 
-    - [dcaspt2_input_generatorのREADME](https://github.com/RQC-HU/dcaspt2_input_generator?tab=readme-ov-file#usage)を参考に、dcaspt2_input_generatorを起動します
-    - File → Open with DIRAC output からH2O_H2O.outを選択するか、H2O_H2O.outをドラッグ&ドロップしてMOのテーブル表示が現れるまで待ちます
-      - 以下のスクリーンショットのような表示が出てくれば情報の読み込みに成功しています
-
-    ![image](https://github.com/RQC-HU/dirac_caspt2/assets/103017367/a1d512d1-cce4-49c2-ab9c-da3fcae581d2)
+    ![dcaspt2_input_generator_display_example](https://github.com/RQC-HU/dirac_caspt2/assets/103017367/a1d512d1-cce4-49c2-ab9c-da3fcae581d2)
 
   > [!Note]
-  > MOLTRAの設定をしていない限り[DIRACのデフォルトのorbital範囲](https://diracprogram.org/doc/master/manual/orbital_strings.html#specification-of-orbital-strings)である energy -10 20 1.0 が設定されていると判断されます  
-  > またテーブルは自動的に4電子8spinorのCASPT2計算用のインプットを出力するための設定になっています  
-  > テーブルに書かれている情報は以下の通りです
-  > - 1列目がMOの対称性
-  > - 2列目がDIRACでの対称性ごとのナンバリング
-  > - 3列目がMOエネルギー
-  > - 4列目以降がMOを構成するAOの識別子とその寄与のパーセント表示
+  > Even though you don't configure MOLTRA settings, it is assumed that [the default orbital range of DIRAC](https://diracprogram.org/doc/master/manual/orbital_strings.html#specification-of-orbital-strings) energy -10 20 1.0 is set.
+  > The table is automatically set up to output input for a 4-electron 8-spinor CASPT2 calculation.
+  > The information written in the table is as follows
+  > - The symmetry of the kramers pair
+  > - The numbering of the symmetry in DIRAC
+  > - MO energy
+  > - The identifier and percentage contribution of the AO that makes up the kramers pair
 
-  - [dcaspt2_input_generatorのWiki](https://github.com/RQC-HU/dcaspt2_input_generator/wiki/How-to-use)を参考にして、計算したいCASCI/CASPT2 or RASCI/RASPT2のテーブル表示を作成します
-    - このときのRecoomended MOLTRA settingの値を本番のDIRAC/(IVO)/CASCI/CASPT2計算に使用します
-      - 今回の設定だと E1 1..35 と書かれているのでMOLTRAの設定に1..35を設定すればよいです
-      - E1gとE1uの2行にわたってRecommended MOLTRA settingがある場合は、MOLTRA .ACTIVEの設定の1行目にE1g、2行目にE1uの設定を行ってください
-    - CAS(4,10)で、デフォルト設定から-20.575 a.u.の軌道を追加した場合、以下のような表示になっているはずです
-    
+  - Configure the table display to create the input for the CASCI/CASPT2 or RASCI/RASPT2 calculation that you want to execute
+    - Refer to [dcaspt2_input_generator Wiki](https://github.com/RQC-HU/dcaspt2_input_generator/wiki/How-to-use)
+    - You must copy the Recommended MOLTRA setting written in dcaspt2_input_generator.
+      - You will use the value of the Recommended MOLTRA setting in the DIRAC/(IVO)/CASCI/CASPT2 calculation later.
+      - If the Recommended MOLTRA setting is written on two lines for E1g and E1u, set E1g on the first line and E1u on the second line in the MOLTRA .ACTIVE setting of the DIRAC input.
+    - If you add a -20.575 a.u. orbital to the CAS(4,10) calculation, the display should look like this.
 
     ![image](https://github.com/RQC-HU/dirac_caspt2/assets/103017367/99b09997-38bb-443b-a32a-f12f0918e7b9)
 
-  - インプットをFile → Save input file から保存します
-    - 今回はH2O.caspt2.inpとして保存したものとします
-    - IVOのインプットも欲しい場合は\$HOME/.dcapst2_input_generator/active.ivo.inpに自動作成されているので cpコマンド等を使ってファイルを取得して下さい
+  - Save the input for CASCI/CASPT2 calculation by selecting File → Save input or Pressing Ctrl + S.
+    - Save the input file as H2O.caspt2.inp.
+    - If you want the IVO input, it is automatically saved in \$HOME/.dcaspt2_input_generator/active.ivo.inp, so you can copy it from there.
 
-3. DIRACを再実行して、1,2電子積分を得る
-
+1. Recalculate DIRAC with the following inputs and obtain the 1,2 electron integrals
     - H2O.inp
       ```inp
       **DIRAC
@@ -113,7 +116,7 @@ https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547
       .SCF
       **MOLTRA
       .ACTIVE
-      1..35
+      1..35  # Recommended MOLTRA setting written in dcaspt2_input_generator
       **MOLECULE
       *BASIS
       .DEFAULT
@@ -130,26 +133,25 @@ https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547
       H       0.0000000000       -0.7572000000       -0.4692000000
       ```
 
-    - DIRACを実行します
+    - Execute DIRAC
       ```bash
       pam --inp H2O.inp --mol H2O.xyz --get "MDCIN* MRCONNE"
       ```
 
 > [!Note]
-> IVO計算がしたい場合は
-> [DIRACの.PCMOUTオプション](https://www.diracprogram.org/doc/master/manual/general.html#pcmout)を有効にしたうえで  
-> pam --inp H2O.inp --mol H2O.xyz --get "MDCIN* MRCONEE DFPCMO" を実行してDFPCMOを得たうえでIVO計算を行ってください  
-> IVO計算の詳細は[WikiのIVOに関するページ](https://github.com/RQC-HU/dirac_caspt2/wiki/Calculation-with-IVO)を参照して下さい
+> If you want to execute the IVO program, you need to enable the [DIRAC.PCMOUT option](https://www.diracprogram.org/doc/master/manual/general.html#pcmout) and obtain the DFPCMO by executing pam --inp H2O.inp --mol H2O.xyz --get "MDCIN* MRCONEE DFPCMO" and then execute the IVO program.
+> For more information about the IVO program, see [the IVO page on the Wiki](https://github.com/RQC-HU/dirac_caspt2/wiki/Calculation-with-IVO).
 
-4. CASCI/CASPT2計算を行います
+2. Execute the CASCI/CASPT2 calculation
 
-- 以下のコマンドでCASCI/CASPT2計算を実行します
+- Execute the CASCI/CASPT2 calculation with the following command.
 ```bash
 dcaspt2 -i H2O.caspt2.inp
 ```
 
-- 最後にNORMAL END OF dirac-caspt2 CALCULATION と表示されれば計算がエラーなしで終わったことを表します
-  - dirac_capst2.outに計算結果が保存されます
+- If the calculation is successful, "NORMAL END OF dirac-caspt2 CALCULATION" will be displayed.
+  - The result of the calculation will be saved in dirac_caspt2.out.
+
 ```bash
 $ ~/develop/dirac_caspt2/bin/dcaspt2 -i H2O.caspt2.inp
 Script path :  /home/noda/develop/dirac_caspt2/bin/dcaspt2
@@ -171,7 +173,10 @@ Elapsed time (sec) : 4.5259 sec
 Elapsed time : 0 day 0 hour 0 min 4 sec 525920 millisecond
 NORMAL END OF dirac-caspt2 CALCULATION
 ```
-以下のようなCASPT2エネルギーが得られます
-```out
+
+- You can check the CASPT2 energy as follows.
+
+```bash
+$ cat dirac_caspt2.out | grep "Total energy is"
 Total energy is            -76.231407520719259 a.u.
 ```

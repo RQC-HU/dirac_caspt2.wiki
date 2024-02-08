@@ -1,65 +1,54 @@
-# テストについて
+# About test
 
-## テスト作成のすゝめ
-新機能作成時は[単体テスト](https://ja.wikipedia.org/wiki/%E5%8D%98%E4%BD%93%E3%83%86%E3%82%B9%E3%83%88)を書いて小さい機能単位で細かくテストするような開発スタイルをお勧めします。  
-単体テストのやり方については[このプロジェクトの単体テストのディレクトリ](https://github.com/RQC-HU/dirac_caspt2/tree/main/test/unit_test)や[単体テストのチュートリアル的記事](https://qiita.com/5t111111/items/babb143562bae449150a)を参照したり、  
-[単体テストについて検索](https://www.google.com/search?q=%E5%8D%98%E4%BD%93%E3%83%86%E3%82%B9%E3%83%88)して学ぶことをお勧めします
+- Test is a process to check if the program works as expected.
+- This project uses [pytest](https://docs.pytest.org/en/7.1.x/) to test.
+- The test is run automatically when you push to the main branch or create a pull request.
+- We recommend that you write [unit tests](https://en.wikipedia.org/wiki/Unit_testing) for small feature units when creating new features.
+  - You can refer to the [unit test directory of this project](https://github.com/RQC-HU/dirac_caspt2/tree/main/test/unit_test) to learn how to write unit tests.
 
-## このプロジェクトで実行されているテスト
-- このプロジェクトでは、CASPT2エネルギーに一定以上の誤差があるかどうかのテストをしています。誤差は±10<sup>-8</sup> a.u.まで許しています
-- 新しい機能については、機能レベルの単体テストも作成しています
+## Test items
+- This project tests whether the CASPT2 energy has an error of more than a certain amount. The error is allowed to be up to ±10<sup>-8</sup> a.u.
+- For new features, we also create feature-level unit tests.
 
-## テストの実行方法
+## How to run tests
 
-### 初回時のみ
-  - 実行するにはpytestをインストールする必要があります
-  - pytestのインストールコマンドは以下の通りです(ただしpython 3.6以上が必要です)
+### First time to run tests
+  - You need to install pytest to run tests.
+  - You can install pytest by running the following command (Python 3.6 or later is required).
   ```sh
   python -m pip install pytest
   ```
 
-### テストの実行
-  - pytestを導入したら
+### Running tests
+  - Once you have installed pytest, you can run the tests by running the following command.
 
   ```sh
   pytest --dev
   ```
-を実行すれば自動的にテストが開始されます
 
-### マーカー
-本プロジェクトではテストの実行時間に応じてマーカーをつけて無駄に長いテストを実行しないようにしています  
+### Marker
+- In this project, we use markers to avoid running unnecessary long tests according to the test execution time.
 
+  - If you have tests that you don't want to run, you can specify them with [--ignore=path/to/ignore, and the tests under /path/to/ignore will be ignored](https://docs.pytest.org/en/7.1.x/example/pythoncollection.html#:~:text=The%20--ignore-glob%20option%20allows%20to%20ignore%20test%20file,deselected%20during%20collection%20by%20passing%20the%20--deselect%3Ditem%20option.).
+  - Tests are marked with @pytest.mark.dev, no marker, and @pytest.mark.slowonly in order of lightness of test.
+  - If you pass an argument to pytest, you can control which tests to run. The arguments are as follows.
 
-- 実行したくないテストがある場合は[--ignore=path/to/ignoreで指定してください、/path/to/ignore以下のテストが無視されます](https://docs.pytest.org/en/7.1.x/example/pythoncollection.html#:~:text=The%20--ignore-glob%20option%20allows%20to%20ignore%20test%20file,deselected%20during%20collection%20by%20passing%20the%20--deselect%3Ditem%20option.)
-- テストは軽い順に@pytest.mark.dev、マーカーなし、@pytest.mark.slowonlyというマーカーで指定されています
-- pytestに引数をつけると、走らせるテストの制御ができます。引数は以下の通りです
+  ```sh
+  # Run only the tests with @pytest.mark.dev
+  pytest --dev
+  # Run the tests with no marker and @pytest.mark.dev
+  pytest
+  # Run all tests
+  pytest --all
+  # Run only the tests with @pytest.mark.slowonly
+  pytest --slowonly
+  ```
 
-> ※引数について  
-> 実装中は--devでテストを使って効率的にテストと開発のループを行い  
-> pull request前などのときに、引数なしのテストや--allのテストをローカルでする  
-> 等といった開発のやり方をお勧めしますが、実装のやり方は個々人に任せます  
->
-> GitHub上では[Github Actions](https://github.co.jp/features/actions)を用いて  
-> - mainブランチ以外へのpush時に引数なし、  
-> - pull request時に--slowonly、  
-> - mainブランチへのpush時に--all  
-> を使ってテストを行うようにしています
-
-```sh
-# @pytest.mark.devがついているテストのみ実行
-pytest --dev
-# マーカーなしのテストと@pytest.mark.devがついているテストのみ実行
-pytest
-# すべてのテストを実行
-pytest --all
-# @pytest.mark.slowonlyがついているテストのみ実行
-pytest --slowonly
-```
-
-- mpiifortやmpif90,mpifortなどの並列コンパイラでかつビルド時に-DMPI=onオプションを有効にした場合、MPI並列用テストを行うことを推奨します。コマンドは以下の通りです
+  - If you are using a parallel compiler such as mpiifort, mpiifx, mpif90, or mpifort, and you have enabled the --mpi option at build time, we recommend that you run MPI parallel tests. The command is as follows.
 
   ```sh
   pytest --dev --mpi=4
   ```
 
-- [Github Actions](https://github.co.jp/features/actions)について、このサービスを使うことでアップロード(push)された\*.f90,\*.F90,\*.cmake,CMakeLists.txt,\*.py,Github Actions用ファイルのいずれかが変更されたコミットに対して自動テストが走るようにし、意識しなくてもテストされている状態を作っています([.github/workflows/ci.ymlにGithub Actions用設定があります](https://github.com/RQC-HU/dirac_caspt2/blob/main/.github/workflows/ci.yml))
+  - we use [Github Actions](https://github.com/features/actions) to automatically run tests for commits that upload (push) files such as \*.f90, \*.F90, \*.cmake, CMakeLists.txt, \*.py, and Github Actions files.
+   - Github Actions settings are in [.github/workflows/ci.yml](https://github.com/RQC-HU/dirac_caspt2/blob/main/.github/workflows/ci.yml).

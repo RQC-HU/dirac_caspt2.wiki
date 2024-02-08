@@ -1,65 +1,65 @@
-# ビルドについて
+# About Build
 
-- ビルドには[CMake](https://cmake.org/)を用います
-  - デフォルトのビルドの設定や、ビルドオプションの書き分け処理などは  
-    [本プログラムの最上位ディレクトリ(src ディレクトリや test ディレクトリの 1 階層上)の CMakeLists.txt](https://github.com/RQC-HU/dirac_caspt2/blob/main/CMakeLists.txt)に書きます
-  - 設定を追加したい場合は[公式ドキュメント](https://cmake.org/cmake/help/v3.14/)が正確でかなりわかりやすいので  
-    "cmake やりたいこと"で検索してオプション名を見つけてから公式ドキュメントをみて追加することをお勧めします
-- **ビルドコマンドは本プログラムの最上位ディレクトリ(src ディレクトリや test ディレクトリの 1 階層上)で実行する必要があります!!!**
+- Use [CMake](https://cmake.org/) to build.
+  - Default build settings and build option separation processing are written in [CMakeLists.txt](https://github.com/RQC-HU/dirac_caspt2/blob/main/CMakeLists.txt).
+  - If you want to add settings, it is recommended to refer to the [CMake official documentation](https://cmake.org/cmake/help/v3.14/).
+- **The build command must be executed in the top directory of this program (1 level above the src directory and test directory)!!!**
 
-## ビルド方法
+## How to build
 
-- 初回コンパイル時、ビルドオプションもしくはコンパイラ変更時は setup スクリプトを実行して全ファイルのビルドを行う必要があります
+- You need to build all files by running the setup script when you compile for the first time, change build options, or change compilers.
 
   ```sh
   ./setup --build --fc ifort -j 4
   ```
 
-- ビルドオプションを変えずにビルドするときは差分だけビルドする方法(ソースコードの変更部分と関係するものだけビルドし直す)が使えます
+- You can use the following command to build only the changed files.
+  - You can use this method only when you don't change the build options.
 
   ```sh
   cmake --build build
   ```
 
-- ビルド後はテストを必ず行ってください([テストについての詳細はこちら](https://github.com/RQC-HU/dirac_caspt2/wiki/about-test))
+- You must run tests after building.
+  - For more information about tests, see [About test](https://github.com/RQC-HU/dirac_caspt2/wiki/about-test).
 
   ```sh
   pytest --all
   ```
 
-## デバッグ用オプション
+## Debug options
 
-- プログラム中のバグ(欠陥、ミス)を直すことをデバッグといいます
-- コンパイラはコンパイル時にオプションをつけると、実行速度は低下するもののデバッグ時に便利な機能を提供してくれます
-  - なので開発時はデバッグ用オプションをつけることをおすすめします
-- setup スクリプトでデバッグオプションをつけるには--build-type オプションを debug に設定してください
+- Debugging is the process of fixing bugs in a program.
+- Compilers provide useful features for debugging when you add options at compile time, although execution speed is reduced.
+  - Therefore, it is recommended to add debug options during development.
+- If you want to add debug options, set the --build-type option to "debug" in the setup script.
 
 ```sh
 ./setup --build --build-type=debug -j 4
 ```
 
-- --build-type=debug で付与されるオプションについては[本プログラムの最上位ディレクトリの CMakeLists.txt](https://github.com/RQC-HU/dirac_caspt2/blob/main/CMakeLists.txt)の CMAKE_Fortran_FLAGS_DEBUG の値を参照してください
-- 追加のオプションをつけたい場合は setup スクリプトの--flags オプションを使用してください
+- You can confirm the options added by --build-type=debug by looking at the value of CMAKE_Fortran_FLAGS_DEBUG in the [CMakeLists.txt](https://github.com/RQC-HU/dirac_caspt2/blob/main/CMakeLists.txt).
+- If you want to add additional options, use the --flags option in the setup script.
 
 ```sh
 ./setup --build --build-type=debug --flags="additional debug options" -j 4
 ```
 
-## ビルドオプションの調べ方
+## How to search build options
 
-デバッグ時のビルドオプション以外のビルドオプションはターミナルで以下のコマンドで確認するか
+- You can check the compiler build options by the following command.
 
 ```sh
 # Intel(R) Fortran
 man ifort
+# Intel(R) new Fortran compiler
+man ifx
 # GNU Fortran
 man gfortran
 ```
 
-Intel(R) Fortran なら
-https://jp.xlsoft.com/documents/intel/compiler/19/for_19_win_lin/index.htm
-
-GNU Fortran なら
-https://gcc.gnu.org/onlinedocs/gfortran/Invoking-GNU-Fortran.html#Invoking-GNU-Fortran
-
-を見ればコンパイラに関する情報が得られます
+- Also, you can check information about the compiler by the following URL.
+  - If you use Intel(R) Fortran
+    - https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2024-0/overview.html
+  - If you use GNU Fortran
+    - https://gcc.gnu.org/onlinedocs/gfortran/Invoking-GNU-Fortran.html#Invoking-GNU-Fortran

@@ -1,21 +1,22 @@
 - このプログラムは[DIRAC](https://diracprogram.org)の計算で得た積分ファイルを用いて、(IVO)-CASCI/CASPT2又は(IVO)-RASCI/RASPT2計算を行うものです
 - ベーシックな例として水分子のCASCI-CASPT2計算の方法を示します
 
-## DIRAC-CASPT2に適したDIRAC計算を行うために
 
-DIRAC-CASPT2プログラムはその理論の性質上、どの軌道をactive空間に含めるかが非常に重要です  
-また特に重元素や大きな基底関数を使用した計算や分子の対称性が崩れた計算ではメモリを大量に占有するため、適切なMO範囲の積分ファイルを得ることが必要です  
-> DIRAC-CASPT2で最もメモリを占有する処理は積分変換で、積分ファイルが複素数で書かれている場合 16(inactive+active)<sup>4</sup>+64\*secondary<sup>2</sup>\*(inactive+active)<sup>2</sup> byte 程度のメモリが必要です  
+## Note when doing DIRAC-CASPT2 calculations
 
-従ってDIRAC-CASPT2計算を本格的に行う場合は、計算資源と対象の系に合わせてインプットを作成することが推奨されます。  
+The DIRAC-CASPT2 program is very sensitive to the choice of active space, because of the nature of the theory.
+In particular, for calculations using heavy elements or large basis sets, or for calculations where the symmetry of the molecule is broken, it is necessary to obtain the MO range of the integral file appropriately.
+> The DIRAC-CASPT2 program requires a large amount of memory, especially for integral transformation. If the integral file is written in complex numbers, about 16(inactive+active)<sup>4</sup>+64\*secondary<sup>2</sup>\*(inactive+active)<sup>2</sup> bytes of memory is required.
 
-## 最もシンプルな例
 
-1. DIRACで計算を行う
+## How to use this program
+1. Execute DIRAC to obtain the necessary files for DIRAC-CASPT2
 
-    例えばdyall.cv2z基底、積分に-21から10 a.u.までの分子軌道を含める場合、以下のようなインプットファイルH2O.inpを書きます  
-    (このインプットファイルは、DIRAC-CASPT2に必要なファイルを得るための最低限の処理であるSCF計算と積分変換のみを行うように指定しています)  
+    For example, if you want to include molecular orbitals from -21 to 10 a.u. in the dyall.cv2z basis,  
+    you should write an input file H2O.inp and a molecular coordinate file H2O.xyz as follows.  
+    (This input file specifies only the minimum processing to obtain the files required for DIRAC-CASPT2, i.e. SCF calculation and integral transformation)  
 
+    H2O.inp
     ```inp
     **DIRAC
     .TITLE
@@ -36,8 +37,7 @@ DIRAC-CASPT2プログラムはその理論の性質上、どの軌道をactive�
     *END OF
     ```
 
-    xyzファイルH2O.xyzは以下のようなものを用意すればよいでしょう  
-
+    H2O.xyz
     ```xyz
     3
 
@@ -46,18 +46,19 @@ DIRAC-CASPT2プログラムはその理論の性質上、どの軌道をactive�
     H       0.0000000000       -0.7572000000       -0.4692000000
     ```
 
-    DIRACを実行します  
-    このとき--getオプションを用いてDIRAC-CASPT2に必要なファイルを取得します  
+    Then, execute DIRAC. get the required files for DIRAC-CASPT2 by using the --get option.  
+    MRCONEE is 1-electron integrals, MDCIN* are 2-electron integrals.
 
     ```bash
     pam --inp H2O.inp --mol H2O.xyz --get "MDCIN* MRCONEE"
     ```
 
-2. DIRAC-CASPT2で計算を行う
+2. Execute DIRAC-CASPT2 program
 
-    基底状態のCASPT2エネルギーを求める場合  
-    例えばインプットファイルactive.inpは以下のようになります  
+    If you want to obtain the CASPT2 energy of the ground state of the water molecule,
+    the input file active.caspt2.inp is as follows.
 
+    active.caspt2.inp
     ```inp
     ninact
     6
@@ -84,13 +85,13 @@ DIRAC-CASPT2プログラムはその理論の性質上、どの軌道をactive�
     end
     ```
 
-    DIRAC計算をおこなったディレクトリと同じ場所にインプットファイルがある場合、以下のようにしてDIRAC-CASPT2計算を行います  
+    If the directories where the DIRAC calculation was performed and the input file are in the same place, you can run the DIRAC-CASPT2 calculation as follows.
 
     ```bash
-    dcaspt2 -i active.inp
+    dcaspt2 -i active.caspt2.inp
     ```
 
-    dirac_caspt2.outという名前のアウトプットファイルが得られて以下のようなCASPT2エネルギーが得られます
+    You will get an output file named dirac_caspt2.out, and you will get a CASPT2 energy as follows.
 
     ```
     Total energy is            -76.231407520719259 a.u.

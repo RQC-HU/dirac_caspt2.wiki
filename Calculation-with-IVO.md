@@ -1,25 +1,28 @@
 # When you should use IVO program?
 
-- Virtual orbitals often consist of physically meaningless orbitals when you calculate MO by using the DIRAC Hartree-Fock (HF) calculation.
+- Virtual orbitals often consist of physically meaningless orbitals when you configure kramers pairs by using the DIRAC Hartree-Fock (HF) calculation.
   - Therefore, we recommend that you use the IVO program if you want to do a high accuracy calculation or a calculation in which virtual orbitals are important.
 
 ## Attentions when you want to use the IVO program.
 
 - A DFPCMO file is required.
   - It can be obtained by DIRAC calculation with [the .PCMOUT option](https://diracprogram.org/doc/release-23/manual/general.html#pcmout)
-  - HF計算後のエネルギー固有値を持つすべての分子軌道を構成する原子軌道の係数などが記載されています
+  - The DFPCMO file contains information such as the coefficients of atomic orbitals that constitute all kramers pair with energy eigenvalues after the HF calculation.
 - An IVO input requires following additional options compared to a CASPT2 input.
   - nvcut
   - nocc
 
 
-## IVO計算の具体例 (H<sub>2</sub>O)
+## Specific example of IVO calculation
+- We will show you a specific example of IVO calculation for H<sub>2</sub>O.
 
 1. Do a DIRAC calculation
 
-    例えばdyall.cv2z基底、積分に-21から10 a.u.までの分子軌道を含める場合、以下のようなインプットファイルH2O.inpを書きます
-    (**GENERALと.PCMOUTという記述がDFPCMOというIVO計算に必要なファイルを得るために必要です)
+    For example, if you want to include molecular orbitals from -21 to 10 a.u. in the dyall.cv2z basis,  
+    you should write an input file H2O.inp and a molecular coordinate file H2O.xyz as follows.  
+    (**GENERAL and .PCMOUT are required to obtain the files required for IVO calculation)  
 
+    H2O.inp
     ```inp
     **DIRAC
     .TITLE
@@ -42,8 +45,7 @@
     *END OF
     ```
 
-    xyzファイルH2O.xyzは以下のようなものを用意すればよいでしょう  
-
+    H2O.xyz
     ```xyz
     3
 
@@ -52,19 +54,17 @@
     H       0.0000000000       -0.7572000000       -0.4692000000
     ```
 
-    DIRACを実行します  
-    このとき--getオプションを用いてIVOに必要なファイルを取得します  
+    Then, execute DIRAC. get the required files for IVO calculation by using the --get option.
 
     ```bash
     pam --inp H2O.inp --mol H2O.xyz --get "MDCIN* MRCONEE DFPCMO"
     ```
 
-2. IVO計算に必要なインプットのオプションの数値を計算する
+2. Calculate the number of options required for the IVO calculation
 
-    DIRACを実行して得られたアウトプット(このチュートリアルの例だとH2O_H2O.out)のHF計算後に得られる  
-    Eigenvaluesというセクションの出力と、DIRACインプットのMOLTRAセクションを見るとオプションの数値を割り出すことができます
+    Calculate the number of options required for the IVO calculation by looking at the output of the DIRAC calculation (in this example, H2O_H2O.out) after the HF calculation and the MOLTRA section of the DIRAC input.
 
-    Eigenvaluesの出力
+    Output of Eigenvalues (a part of H2O_H2O.out)
     ```out
                                     Eigenvalues
                                     -----------
@@ -86,44 +86,29 @@
     19534.72031201707  ( 2)
     ````
 
-    MOLTRAセクション
-    ```inp
-    **MOLTRA
-    .ACTIVE
-    energy -21 10 1.0
-    ```
-
-    今回はFermion symmetryがE1なので、gerade,ungeradeで分ける必要はありません  
-    従って、nvcutおよびnoccの値を考える必要があります
+    You don't need to divide into gerade and ungerade because Fermion symmetry is E1 in this example.
+    Therefore, you need to consider the values of nvcut and nocc.
 
     - nocc
-
-        EigenvaluesのすべてのClosed shellの数を設定します   
-        nocc=5となります
+      - Set the number of closed shell eigenvalues in Eigenvalues. nocc=5
 
     - nvcut
+      - Set the number of virtual eigenvalues that are not included in the MOLTRA section of the Eigenvalues.
+        - The total number of virtual eigenvalues in the output is 46, but in this example, the molecular orbitals from -21 to 10 a.u. are included, so the number of molecular orbitals after 9.35582919086 a.u. is not included in nvcut.
+        - Therefore, if you count the number of molecular orbitals after 9.35582919086 a.u., nvcut=16.
 
-        EigenvaluesのVirtual eigenvaluesのうち、MOLTRAセクションに含まれていない分子軌道の数を設定します 
-        アウトプットのVirtual eigenvaluesは合計で46個ありますが、今回は-21から10 a.u.までの分子軌道を含めるので、9.35582919086 a.u.までの分子軌道はnvcutには含まれません  
-        従って、9.35582919086 a.u.以降の分子軌道の数を数え上げると、nvcut=16となります
-
-    またnactやnsecなどのオプションは以下のように決めます
+    Also, options such as nact and nsec are determined as follows.
 
     - ninact
-
-        IVO計算では0に設定することを推奨します
-
+      - It is recommended to set 0 in the IVO calculation.
     - nact
-
-        EigenvaluesのClosed shellのうち、MOLTRAセクションに含まれているスピノールの数を設定します  
-        今回はすべてのスピノールが含まれているので、nact=10となります
-
+      - Set the number of spinors included in the MOLTRA section of the closed shell eigenvalues.
+        - In this example, all spinors are included, so nact=10.
     - nsec
+      - Set the number of spinors included in the MOLTRA section of the virtual eigenvalues.
+        - In this example, 30 molecular orbitals up to 9.35582919086 a.u. are included in the MOLTRA section, so nsec=60.
 
-        EigenvaluesのVirtual eigenvaluesのうち、MOLTRAセクションに含まれているスピノールの数を設定します  
-        今回は9.35582919086 a.u.までの30個の分子軌道が含まれているので、nsec=60となります
-
-    従ってIVOのインプットファイルは以下のようになります
+    Therefore, the IVO input file is as follows.
 
     ```inp
     ninact
@@ -153,11 +138,11 @@
     end
     ```
 
-3. IVO計算を行う
+3. Execute the IVO calculation
 
-    - IVO計算を行うにはdcaspt2コマンドに--ivoオプションを渡します
-    - IVO計算後の新しいDFPCMOファイルはDFPCMONEWという名前で出力されるため、--getオプションを用いて取得します
+    - To execute the IVO calculation, pass the --ivo option to the dcaspt2 command.
+    - The new DFPCMO file after the IVO calculation is output as DFPCMONEW, so use the --get option to obtain it.
 
-        ```bash
-        dcaspt2 --ivo --inp active.ivo.inp --get "DFPCMONEW"
-        ```
+    ```bash
+    dcaspt2 --ivo --inp active.ivo.inp --get "DFPCMONEW"
+    ```
