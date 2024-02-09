@@ -18,7 +18,8 @@
         - gerade, ungeradeで分かれている場合は、noccg, noccuというオプションでそれぞれ指定が必要で、noccは使用できません
 
 
-## IVO計算の具体例 (H<sub>2</sub>O)
+## IVO計算の具体例
+- H<sub>2</sub>OのIVO計算の具体例を示します
 
 1. DIRACで計算を行う
 
@@ -103,30 +104,25 @@
 
     - nocc
 
-        EigenvaluesのすべてのClosed shellの数を設定します   
-        nocc=5となります
+      - EigenvaluesのすべてのClosed shellの数を設定します。nocc=5となります
 
     - nvcut
-
-        EigenvaluesのVirtual eigenvaluesのうち、MOLTRAセクションに含まれていない分子軌道の数を設定します 
-        アウトプットのVirtual eigenvaluesは合計で46個ありますが、今回は-21から10 a.u.までの分子軌道を含めるので、9.35582919086 a.u.までの分子軌道はnvcutには含まれません  
-        従って、9.35582919086 a.u.以降の分子軌道の数を数え上げると、nvcut=16となります
+      - EigenvaluesのVirtual eigenvaluesのうち、MOLTRAセクションに含まれていない分子軌道の数を設定します
+        - アウトプットのVirtual eigenvaluesは合計で46個ありますが、今回は-21から10 a.u.までの分子軌道を含めるので、9.35582919086 a.u.までの分子軌道はnvcutには含まれません
+        - 従って、9.35582919086 a.u.以降の分子軌道の数を数え上げると、nvcut=16となります
 
     またnactやnsecなどのオプションは以下のように決めます
 
     - ninact
-
-        IVO計算では0に設定することを推奨します
+      - IVO計算では0に設定することを推奨します
 
     - nact
-
-        EigenvaluesのClosed shellのうち、MOLTRAセクションに含まれているスピノールの数を設定します  
-        今回はすべてのスピノールが含まれているので、nact=10となります
+      - EigenvaluesのClosed shellのうち、MOLTRAセクションに含まれているスピノールの数を設定します
+        - 今回はすべてのスピノールが含まれているので、nact=10となります
 
     - nsec
-
-        EigenvaluesのVirtual eigenvaluesのうち、MOLTRAセクションに含まれているスピノールの数を設定します  
-        今回は9.35582919086 a.u.までの30個の分子軌道が含まれているので、nsec=60となります
+      - EigenvaluesのVirtual eigenvaluesのうち、MOLTRAセクションに含まれているスピノールの数を設定します
+        - 今回は9.35582919086 a.u.までの30個の分子軌道が含まれているので、nsec=60となります
 
     従ってIVOのインプットファイルは以下のようになります
 
