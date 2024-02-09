@@ -14,5 +14,5 @@ Q&A
 
 - How can I get the instructions to use this program?
   - If you are new to this program, we recommend that you read https://github.com/RQC-HU/dirac_caspt2/wiki/Calculation-with-GUI-input-generator.
-  - For advanced users, we recommend reading https://github.com/RQC-HU/dirac_caspt2/wiki/Basic-calculation-instruction and https://github.com/RQC-HU/dirac_caspt2/wiki/Calculation-with-IVO.
+  - For advanced users, we recommend reading https://github.com/RQC-HU/dirac_caspt2/wiki/Calculation-of-CASCI-CASPT2 and https://github.com/RQC-HU/dirac_caspt2/wiki/Calculation-with-IVO.
   - If you would like to refer to the input parameters, please refer to https://github.com/RQC-HU/dirac_caspt2?tab=readme-ov-file#input-file.

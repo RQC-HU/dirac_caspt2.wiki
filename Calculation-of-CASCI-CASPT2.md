@@ -1,6 +1,6 @@
-- このプログラムは[DIRAC](https://diracprogram.org)の計算で得た積分ファイルを用いて、(IVO)-CASCI/CASPT2又は(IVO)-RASCI/RASPT2計算を行うものです
-- ベーシックな例として水分子のCASCI-CASPT2計算の方法を示します
-
+# Calculation of CASCI-CASPT2
+- This program performs (IVO)-CASCI/CASPT2 or (IVO)-RASCI/RASPT2 calculations using the integral files obtained from [DIRAC](https://diracprogram.org) calculations
+- As a basic example, we show how to perform a CASCI-CASPT2 calculation of a water molecule
 
 ## Note when doing DIRAC-CASPT2 calculations
 
