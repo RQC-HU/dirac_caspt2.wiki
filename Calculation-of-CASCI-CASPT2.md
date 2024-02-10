@@ -5,7 +5,7 @@
 ## Note when doing DIRAC-CASPT2 calculations
 
 The DIRAC-CASPT2 program is very sensitive to the choice of active space, because of the nature of the theory.
-In particular, for calculations using heavy elements or large basis sets, or for calculations where the symmetry of the molecule is broken, it is necessary to obtain the MO range of the integral file appropriately.
+In particular, for calculations using heavy elements or large basis sets, or for calculations where the symmetry of the molecule is broken, it is necessary to obtain the kramers pair range of the integral file appropriately.
 > The DIRAC-CASPT2 program requires a large amount of memory, especially for integral transformation. If the integral file is written in complex numbers, about 16(inactive+active)<sup>4</sup>+64\*secondary<sup>2</sup>\*(inactive+active)<sup>2</sup> bytes of memory is required.
 
 
@@ -27,7 +27,7 @@ In particular, for calculations using heavy elements or large basis sets, or for
     .X2C
     **WAVE FUNCTIONS
     .SCF
-    **MOLTRA
+    **
     .ACTIVE
     energy -21 10 1.0
     **MOLECULE

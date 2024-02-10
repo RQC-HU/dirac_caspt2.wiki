@@ -27,7 +27,7 @@ For more information, see [dcaspt2_input_generator Wiki](https://github.com/RQC-
 > [!Information]
 > To make it easier to compare with the case where dcaspt2_input_genetor is not used, we will introduce the workflow of using dcaspt2_input_generator to perform the same calculation as described in https://github.com/RQC-HU/dirac_caspt2/wiki/Calculation-of-CASCI-CASPT2.
 
-1. Generally, it is difficult to decide which MO range to include in the (IVO)/CASCI/CASPT2 calculation without prior information, so we need to perform the minimum required DIRAC calculation to run dcaspt2_input_generator.
+1. Generally, it is difficult to decide which kramers pair range to include in the (IVO)/CASCI/CASPT2 calculation without prior information, so we need to perform the minimum required DIRAC calculation to run dcaspt2_input_generator.
     - H2O.inp
 
       ```inp
@@ -71,11 +71,11 @@ For more information, see [dcaspt2_input_generator Wiki](https://github.com/RQC-
 
 >  [!Note]
 >  We recommend setting the value of the .VECPRI option to all, except when the kramers pair numbers that are clearly unnecessary for the CASPT2 calculation are known.
->  If you set it to all, loading the table display will take longer, but you will be able to easily determine which MOs to include in the CASPT2 calculation because you can see the detailed contributions of each kramers pair to the AO.
+>  If you set it to all, loading the table display will take longer, but you will be able to easily determine which kramers pairs to include in the CASPT2 calculation because you can see the detailed contributions of each kramers pair to the AO.
 
 1. Use dcaspt2_input_generator to obtain kramers pairs information from H2O_H2O.out
     - Launch dcaspt2_input_generator
-    - Select File → Open or Ctrl + O with DIRAC output and select H2O_H2O.out, or drag and drop H2O_H2O.out, and wait for the MO table display to appear
+    - Select File → Open or Ctrl + O with DIRAC output and select H2O_H2O.out, or drag and drop H2O_H2O.out, and wait for the kramers pair table display to appear
       - If the display appears as shown in the screenshot below, the information has been successfully read
 
     ![dcaspt2_input_generator_display_example](https://github.com/RQC-HU/dirac_caspt2/assets/103017367/a1d512d1-cce4-49c2-ab9c-da3fcae581d2)
@@ -86,7 +86,7 @@ For more information, see [dcaspt2_input_generator Wiki](https://github.com/RQC-
   > The information written in the table is as follows
   > - The symmetry of the kramers pair
   > - The numbering of the symmetry in DIRAC
-  > - MO energy
+  > - kramers pair energy
   > - The identifier and percentage contribution of the AO that makes up the kramers pair
 
   - Configure the table display to create the input for the CASCI/CASPT2 or RASCI/RASPT2 calculation that you want to execute
