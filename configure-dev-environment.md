@@ -22,6 +22,7 @@
   - Wait a few minutes
 
 - Video instruction
+
 https://github.com/RQC-HU/dirac_caspt2/assets/103017367/36874fea-e47e-4afd-a7f9-6458782c8a39
 
 ### VSCode's devcontainer
@@ -34,6 +35,7 @@ https://github.com/RQC-HU/dirac_caspt2/assets/103017367/36874fea-e47e-4afd-a7f9-
   - Create a devcontainer by press F1 key and selecting "Dev Containers: Rebuild and Reopen in Container" from the command palette
 
 - Video instruction
+
 https://github.com/RQC-HU/dirac_caspt2/assets/103017367/8e98e1d2-8ef2-45b4-9852-023b035867cc
 
 ### docker compose
@@ -49,6 +51,7 @@ https://github.com/RQC-HU/dirac_caspt2/assets/103017367/8e98e1d2-8ef2-45b4-9852-
   - Install an editor that you like
 
 - Video instruction
+
 https://github.com/RQC-HU/dirac_caspt2/assets/103017367/9e4bf3fc-8047-4aa3-b523-723ef99d112e
 
 ### Manual setup
