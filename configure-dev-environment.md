@@ -4,15 +4,15 @@
 
 - We have prepared four ways to set up the development environment for dirac_caspt2 program.
 - The four ways are as follows.
-  - GitHub's Codespaces
-  - VSCode's devcontainer
+  - GitHub Codespaces
+  - VSCode devcontainer
   - docker compose
   - Manual setup
 - You need to do the following steps in any environment.
   - Fork the repository
   - Create a topic branch
 
-### GitHub's Codespaces
+### GitHub Codespaces
 - You don't need anything other than a GitHub account.
 - You can use it by following the steps below
   - Fork the repository
@@ -25,7 +25,7 @@
 
 https://github.com/RQC-HU/dirac_caspt2/assets/103017367/36874fea-e47e-4afd-a7f9-6458782c8a39
 
-### VSCode's devcontainer
+### VSCode devcontainer
 - You need Docker, docker compose, and VSCode. For more information, see the [VSCode official tutorial](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
 - You can use it by following the steps below
   - Fork the repository
