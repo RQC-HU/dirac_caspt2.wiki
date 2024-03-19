@@ -2,7 +2,7 @@
 - If you want to create a new test, follow the steps below.
 - If you want to write a python script for the test, import the useful functions for testing from [test/module_testing.py](https://github.com/RQC-HU/dirac_caspt2/blob/main/test/module_testing.py).
 
-1. Install [questionary](https://pypi.org/project/questionary/) to execute the script
+1. Install [questionary](https://pypi.org/project/questionary/), which is a dependency library for running the test-build script.
 ```bash
 pip install questionary
 ```
