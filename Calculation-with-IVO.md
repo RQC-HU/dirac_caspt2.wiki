@@ -107,6 +107,8 @@
     - nsec
       - Set the number of spinors included in the MOLTRA section of the virtual eigenvalues.
         - In this example, 30 molecular orbitals up to 9.35582919086 a.u. are included in the MOLTRA section, so nsec=60.
+    - nelec
+      - Equal to nact in the IVO calculation.
 
     Therefore, the IVO input file is as follows.
 
