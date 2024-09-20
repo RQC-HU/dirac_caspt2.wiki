@@ -2,8 +2,7 @@
 
 ## Overview
 
-- We have prepared four ways to set up the development environment for dirac_caspt2 program.
-- The four ways are as follows.
+- We have prepared 4 ways to set up the development environment for dirac_caspt2 program as follows.
   - [GitHub Codespaces](#github-codespaces)
   - [VSCode devcontainer](#vscode-devcontainer)
   - [docker compose](#docker-compose)
