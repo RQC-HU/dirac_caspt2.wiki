@@ -60,27 +60,19 @@ In particular, for calculations using heavy elements or large basis sets, or for
 
     active.caspt2.inp
     ```inp
-    ninact
+    .ninact
     6
-    nact
+    .nact
     10
-    nsec
+    .nsec
     54
-    nelec
+    .nelec
     4
-    nroot
-    10
-    selectroot
-    1
-    totsym
-    3
-    ncore
-    0
-    nbas
-    60
-    eshift
+    .caspt2_ciroots
+    3 1
+    .eshift
     0.0
-    diracver
+    .diracver
     22
     end
     ```
