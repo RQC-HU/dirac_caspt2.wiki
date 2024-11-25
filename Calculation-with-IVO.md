@@ -112,31 +112,22 @@
 
     Therefore, the IVO input file is as follows.
 
+
     ```inp
-    ninact
+    .ninact
     0
-    nact
+    .nact
     10
-    nsec
+    .nsec
     60
-    nelec
+    .nelec
     10
-    ncore
-    0
-    nocc
+    .nocc
     5
-    nvcut
+    .nvcut
     16
-    diracver
+    .diracver
     21
-    nbas
-    70
-    nroot
-    1
-    selectroot
-    1
-    totsym
-    3
     end
     ```
 

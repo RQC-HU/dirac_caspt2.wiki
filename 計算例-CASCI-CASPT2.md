@@ -59,27 +59,19 @@ DIRAC-CASPT2プログラムはその理論の性質上、どの軌道をactive�
     例えばインプットファイルactive.inpは以下のようになります  
 
     ```inp
-    ninact
+    .ninact
     6
-    nact
+    .nact
     10
-    nsec
+    .nsec
     54
-    nelec
+    .nelec
     4
-    nroot
-    10
-    selectroot
-    1
-    totsym
-    3
-    ncore
-    0
-    nbas
-    60
-    eshift
+    .caspt2_ciroots
+    3 1
+    .eshift
     0.0
-    diracver
+    .diracver
     22
     end
     ```
