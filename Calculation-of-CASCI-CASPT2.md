@@ -27,7 +27,7 @@ In particular, for calculations using heavy elements or large basis sets, or for
     .X2C
     **WAVE FUNCTIONS
     .SCF
-    **
+    **MOLTRA
     .ACTIVE
     energy -21 10 1.0
     **MOLECULE
