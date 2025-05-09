@@ -7,7 +7,7 @@
   - You can refer to the [unit test directory of this project](https://github.com/RQC-HU/dirac_caspt2/tree/main/test/unit_test) to learn how to write unit tests.
 
 ## Test items
-- This project tests whether the CASPT2 energy has an error of more than a certain amount. The error is allowed to be up to ±10<sup>-8</sup> a.u.
+- This project tests whether the CASPT2 energy has an error of more than a certain amount. The error is allowed to be up to ±10<sup>-10</sup> a.u.
 - For new features, we also create feature-level unit tests.
 
 ## How to run tests
