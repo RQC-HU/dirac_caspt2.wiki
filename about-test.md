@@ -2,7 +2,7 @@
 
 - Test is a process to check if the program works as expected.
 - This project uses [pytest](https://docs.pytest.org/en/7.1.x/) to test.
-- The test is run automatically when you push to the main branch or create a pull request.
+- In this project, automatically run tests when you push to the main branch or create a pull request.
 - We recommend that you write [unit tests](https://en.wikipedia.org/wiki/Unit_testing) for small feature units when creating new features.
   - You can refer to the [unit test directory of this project](https://github.com/RQC-HU/dirac_caspt2/tree/main/test/unit_test) to learn how to write unit tests.
 
