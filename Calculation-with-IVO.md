@@ -99,6 +99,11 @@
 
     Also, options such as nact and nsec are determined as follows.
 
+> [!NOTE] 
+> If you are using source code after the last commit date is Aug 18, 2025 ([this commit](https://github.com/RQC-HU/dirac_caspt2/commit/1546f145b332cb53dd333b02a38b8531d2a0450a)),  
+> you can use the CASPT2 input as is for IVO calculations, except for the nocc setting and setting IVO in subprograms.  
+> following are reference for those using earlier versions of the program.  
+
     - ninact
       - It is recommended to set 0 in the IVO calculation.
     - nact
