@@ -24,7 +24,6 @@ For more information, see [dcaspt2_input_generator Wiki](https://github.com/RQC-
 
 ## Workflow of (IVO)/CASCI/CASPT2 calculation using dcaspt2_input_generator
 
-> [!Information]
 > To make it easier to compare with the case where dcaspt2_input_genetor is not used, we will introduce the workflow of using dcaspt2_input_generator to perform the same calculation as described in https://github.com/RQC-HU/dirac_caspt2/wiki/Calculation-of-CASCI-CASPT2.
 
 1. Generally, it is difficult to decide which kramers pair range to include in the (IVO)/CASCI/CASPT2 calculation without prior information, so we need to perform the minimum required DIRAC calculation to run dcaspt2_input_generator.
