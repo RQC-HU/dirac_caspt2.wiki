@@ -73,7 +73,10 @@ DIRAC-CASPT2プログラムはその理論の性質上、どの軌道をactive�
     0.0
     .diracver
     22
-    end
+    .subprograms
+    CASCI
+    CASPT2
+    .end
     ```
 
     DIRAC計算をおこなったディレクトリと同じ場所にインプットファイルがある場合、以下のようにしてDIRAC-CASPT2計算を行います  
