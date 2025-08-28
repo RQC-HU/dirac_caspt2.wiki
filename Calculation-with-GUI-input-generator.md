@@ -14,11 +14,11 @@ pip install -U dcaspt2_input_generator
 1. Launch dcaspt2_input_generator.
 2. Drag and drop the output of DIRAC or [sum_dirac_dfcoef](https://github.com/RQC-HU/sum_dirac_dfcoef) command to read the information required to create the input.
 3. A table will appear with information about each kramers pair, and you need to select inactive, active, secondary, etc. according to the calculation you want to execute.
-4. Save the input for CASCI/CASPT2 or RASCI/RASPT2 by selecting File → Save input or Pressing Ctrl + S. The IVO input is automatically saved in \$HOME/.dcaspt2_input_generator/active.ivo.inp, so you can copy it from there.
+4. Save the input for IVO/CASCI/CASPT2 or IVO/RASCI/RASPT2 by selecting File → Save input or Pressing Ctrl + S.
 
 ### An example of creating an input
 
-https://github.com/RQC-HU/dcaspt2_input_generator/assets/103017367/f598669f-7547-4892-95ec-fb0d41e664d5
+https://github.com/user-attachments/assets/3536386a-fb40-458c-a115-24ef8f3060ac
 
 For more information, see [dcaspt2_input_generator Wiki](https://github.com/RQC-HU/dcaspt2_input_generator/wiki/How-to-use).
 
@@ -89,7 +89,7 @@ For more information, see [dcaspt2_input_generator Wiki](https://github.com/RQC-
   > - kramers pair energy
   > - The identifier and percentage contribution of the AO that makes up the kramers pair
 
-  - Configure the table display to create the input for the CASCI/CASPT2 or RASCI/RASPT2 calculation that you want to execute
+  - Configure the table display to create the input for the IVO/CASCI/CASPT2 or IVO/RASCI/RASPT2 calculation that you want to execute
     - Refer to [dcaspt2_input_generator Wiki](https://github.com/RQC-HU/dcaspt2_input_generator/wiki/How-to-use)
     - You must copy the Recommended MOLTRA setting written in dcaspt2_input_generator.
       - You will use the value of the Recommended MOLTRA setting in the DIRAC/(IVO)/CASCI/CASPT2 calculation later.
@@ -98,10 +98,10 @@ For more information, see [dcaspt2_input_generator Wiki](https://github.com/RQC-
 
     ![image](https://github.com/RQC-HU/dirac_caspt2/assets/103017367/99b09997-38bb-443b-a32a-f12f0918e7b9)
 
-  - Save the input for CASCI/CASPT2 calculation by selecting File → Save input or Pressing Ctrl + S.
+  - Save the input for IVO/CASCI/CASPT2 calculation by selecting File → Save input or Pressing Ctrl + S.
     - Save the input file as H2O.caspt2.inp.
-    - If you want the IVO input, it is automatically saved in \$HOME/.dcaspt2_input_generator/active.ivo.inp, so you can copy it from there.
-
+> [!Note]
+> Starting with dcapst2_input_generator v0.8, it prioritizes generating inputs integrated into the [DIRAC](https://diracprogram.org) code. It generates inputs that perform all IVO, CASCI, and CASPT2 calculations. Please comment out or remove any unnecessary calculations.
 1. Recalculate DIRAC with the following inputs and obtain the 1,2 electron integrals
     - H2O.inp
       ```inp
