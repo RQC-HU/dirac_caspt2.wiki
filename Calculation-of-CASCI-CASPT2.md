@@ -74,7 +74,10 @@ In particular, for calculations using heavy elements or large basis sets, or for
     0.0
     .diracver
     22
-    end
+    .subprograms
+    CASCI
+    CASPT2
+    .end
     ```
 
     If the directories where the DIRAC calculation was performed and the input file are in the same place, you can run the DIRAC-CASPT2 calculation as follows.
